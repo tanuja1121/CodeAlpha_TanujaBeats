@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#131716">
+  <meta name="description" content="TANUJA BEATS — a personal music player with favorites, playlists and local audio.">
+  <title>TANUJA BEATS | Music Player</title>
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.1-4.2 7.5-8.8 11.4-4.6-3.9-8.8-7.3-8.8-11.4A4.9 4.9 0 0 1 12 5.7a4.9 4.9 0 0 1 8.8 2.9Z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c4.5 0 5.5 12 10 12h5m-4-4 4 4-4 4M3 18h2c1.9 0 3.1-2.2 4.3-5M14 6h6m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M20 8H7a4 4 0 0 0-4 4v1m14-9 4 4-4 4M4 16h13a4 4 0 0 0 4-4v-1m-14 9-4-4 4-4"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9c2 1.5 2 4.5 0 6M19 6c4 3 4 9 0 12"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 5m0-5-5 5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18c0 2-5 3-5 0s5-4 5-1m11-1c0 2-5 3-5 0s5-4 5-1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 13.5A8.5 8.5 0 0 1 10.5 3.3 9 9 0 1 0 20.7 13.5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Tanuja Beats home">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>TANUJA<span class="brand-light"> BEATS</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="secondary-button install" id="installApp" type="button" hidden><svg><use href="#i-download"/></svg> Install</button>
+        <button class="icon-button theme-button" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><svg><use href="#i-sun"/></svg></button>
+        <button type="button" class="primary-button" id="addSongs"><svg><use href="#i-plus"/></svg> <span>Add songs</span></button>
+        <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" multiple hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="intro">
+      <div><h1>Find your rhythm<span>.</span></h1><p>Your music, your mood.</p></div>
+      <div class="search"><svg><use href="#i-search"/></svg><input id="searchInput" type="search" aria-label="Search music" placeholder="Search music..." autocomplete="off"></div>
+    </div>
+    <div class="layout">
+      <section class="player" aria-label="Music player">
+        <div class="player-header"><div class="player-state"><span class="status-dot"></span><span id="playerState">Ready to play</span></div><span id="trackPosition" class="track-position"></span></div>
+        <div class="artwork-container" id="artworkContainer">
+          <img id="coverArt" alt="Album artwork">
+          <div class="artwork-overlay"></div>
+          <div class="local-art" id="localArt" hidden><svg><use href="#i-music"/></svg></div>
+          <span id="artworkGenre" class="artwork-genre"></span>
+        </div>
+        <div class="track-info">
+          <div class="track-name"><h2 id="trackTitle">Midnight Drift</h2><p id="trackArtist">Tanuja Beats Studio</p></div>
+          <button class="icon-button favorite-current" id="favoriteCurrent" aria-label="Add to favorites" type="button" aria-pressed="false" title="Favorite track"><svg><use href="#i-heart"/></svg></button>
+        </div>
+        <div class="visualizer" id="visualizer" aria-hidden="true"></div>
+        <div class="progress-area">
+          <input class="range progress" type="range" id="progress" min="0" max="100" step="0.1" value="0" aria-label="Playback position">
+          <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+        </div>
+        <div class="transport">
+          <button type="button" class="icon-button transport-small" id="shuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><svg><use href="#i-shuffle"/></svg></button>
+          <button type="button" class="icon-button transport-skip" id="prev" title="Previous song" aria-label="Previous song"><svg><use href="#i-prev"/></svg></button>
+          <button type="button" class="play-button" id="playPause" aria-label="Play" title="Play"><svg><use href="#i-play"/></svg></button>
+          <button type="button" class="icon-button transport-skip" id="next" title="Next song" aria-label="Next song"><svg><use href="#i-next"/></svg></button>
+          <button type="button" class="icon-button transport-small repeat" id="repeat" title="Repeat off" aria-label="Repeat off" aria-pressed="false"><svg><use href="#i-repeat"/></svg><span id="repeatOne" hidden>1</span></button>
+        </div>
+        <div class="player-bottom">
+          <div class="volume-control">
+            <button class="icon-button volume-button" type="button" id="mute" aria-label="Mute" title="Mute"><svg><use href="#i-volume"/></svg></button>
+            <input class="range volume" type="range" min="0" max="100" value="75" id="volume" aria-label="Volume">
+            <span id="volumeText" class="volume-text">75%</span>
+          </div>
+          <label class="autoplay-label">
+            <span>Autoplay</span><input type="checkbox" id="autoplay" checked><span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+        <p class="player-error" id="playerError" role="alert" hidden></p>
+      </section>
+
+      <section class="library-panel" aria-label="Music playlist">
+        <div class="library-heading"><div><h2>Your library</h2><p id="libraryCount">3 tracks</p></div><button class="outline-button" type="button" id="addSongsSecondary"><svg><use href="#i-plus"/></svg> Add music</button></div>
+        <div class="filter-row" role="group" aria-label="Filter playlist">
+          <button class="filter active" data-filter="all" aria-pressed="true">All tracks</button>
+          <button class="filter" data-filter="favorites" aria-pressed="false">Favorites <span id="favoriteCount">0</span></button>
+          <button class="filter" data-filter="local" aria-pressed="false">My audio</button>
+        </div>
+        <div class="playlist-label"><span>Title</span><span>Duration</span></div>
+        <div class="playlist" id="playlist"></div>
+        <div class="empty-state" id="emptyPlaylist" hidden><span><svg><use href="#i-music"/></svg></span><h3 id="emptyTitle">No tracks found</h3><p id="emptyDescription">Try another search.</p><button type="button" class="outline-button" id="emptyAction">Show all tracks</button></div>
+        <div class="library-footer"><p>Original instrumental demo collection. Add your own audio files to listen privately on this device.</p><div class="keyboard"><kbd>Space</kbd> Play/Pause <kbd>←</kbd><kbd>→</kbd> Seek</div></div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>Please enable JavaScript to play music.</noscript>
+</body>
+</html>
